@@ -55,3 +55,123 @@ main {
   margin-inline: auto;
   padding-inline: 50px;
 }
+
+.loader__section {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background-color: #042104;
+  animation: animatebg 10s linear infinite;
+}
+
+@keyframes animatebg {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.loader span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(calc(18deg * var(--i)));
+}
+
+.loader span::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+  background-color: #00ff0a;
+  box-shadow: 0 0 10px #00ff0a, 0 0 20px #00ff0a, 0 0 40px #00ff0a,
+    0 0 60px #00ff0a, 0 0 80px #00ff0a, 0 0 100px #00ff0a;
+  animation: animate 2s linear infinite;
+  animation-delay: calc(0.1s * var(--i));
+}
+
+@keyframes animate {
+  0% {
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+/* NAV */
+
+.nav__section {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background-color: #000;
+}
+
+.nav {
+  position: relative;
+  width: 524px;
+  height: 50px;
+  background-color: #222222;
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+nav a {
+  position: relative;
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: #fff;
+  text-decoration: none;
+  padding: 0 2.3rem;
+  z-index: 1;
+}
+
+nav span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 95px;
+  height: 100%;
+  background: linear-gradient(45deg, #4f1919, #ff3333);
+  border-radius: 0.8rem;
+  transition: 0.5s;
+}
+
+nav a:nth-child(1):hover~span{
+  left:0;
+}
+
+nav a:nth-child(2):hover~span{
+  left: 9.5rem;
+}
+nav a:nth-child(3):hover~span{
+  left: 18.9rem;
+  width: 110px;
+}
+
+nav a:nth-child(4):hover~span{
+  left: 28.9rem;
+  width: 115px;
+}
+
+nav a:nth-child(5):hover~span{
+  left: 41.3rem;
+  width: 110px;
+}
